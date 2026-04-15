@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>European Theater — Unit Playlist</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Special+Elite&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --olive:       #4a5240;
+    --olive-dark:  #2d3228;
+    --olive-mid:   #3a4035;
+    --olive-light: #6b7260;
+    --tan:         #c4a96b;
+    --tan-light:   #d4bc8a;
+    --cream:       #f5f0e8;
+    --cream-dark:  #e8e0d0;
+    --paper:       #faf7f2;
+    --ink:         #1a1a14;
+    --red:         #8b2a2a;
+    --green:       #3a6b3a;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--olive-dark);
+    background-image:
+      radial-gradient(ellipse at 15% 40%, rgba(74,82,64,0.5) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 15%, rgba(30,36,26,0.7) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23252b20'/%3E%3Crect x='0' y='0' width='1' height='1' fill='%232a3025' opacity='0.6'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23202518' opacity='0.5'/%3E%3C/svg%3E");
+    font-family: 'Source Serif 4', Georgia, serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding-bottom: 80px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--olive-dark);
+    border-bottom: 4px solid var(--tan);
+    padding: 44px 20px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(-45deg, transparent, transparent 10px,
+      rgba(196,169,107,0.035) 10px, rgba(196,169,107,0.035) 11px);
+  }
+  .header-stamp {
+    display: inline-block; border: 2px solid var(--tan); color: var(--tan);
+    font-family: 'Special Elite', cursive; font-size: 0.7rem; letter-spacing: 0.25em;
+    text-transform: uppercase; padding: 4px 16px; margin-bottom: 18px; opacity: 0.85;
+  }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 8vw, 6rem);
+    color: var(--cream); line-height: 0.9; letter-spacing: 0.04em;
+  }
+  h1 em { display: block; color: var(--tan); font-style: normal; font-size: 0.65em; letter-spacing: 0.08em; }
+  .header-rule { display: flex; align-items: center; gap: 16px; justify-content: center; margin-top: 18px; }
+  .header-rule::before, .header-rule::after { content: ''; flex: 1; max-width: 120px; height: 1px; background: rgba(196,169,107,0.4); }
+  .header-sub { font-family: 'Special Elite', cursive; color: var(--olive-light); font-size: 0.78rem; letter-spacing: 0.14em; }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 780px; margin: 0 auto; padding: 0 20px; }
+
+  .section-flag {
+    display: inline-block; background: var(--tan); color: var(--olive-dark);
+    font-family: 'Bebas Neue', sans-serif; font-size: 0.8rem; letter-spacing: 0.18em;
+    padding: 2px 12px; margin-bottom: 10px;
+  }
+  .box-label {
+    font-family: 'Special Elite', cursive; font-size: 0.65rem; letter-spacing: 0.2em;
+    color: var(--olive-light); text-transform: uppercase; margin-bottom: 6px; display: block;
+  }
+
+  /* ── INSTRUCTIONS ── */
+  .instr-card {
+    background: var(--paper); border: 1px solid var(--cream-dark);
+    border-left: 5px solid var(--tan); padding: 22px 26px;
+  }
+  .instr-card p { font-size: 0.93rem; line-height: 1.72; color: #3a3a2e; margin-bottom: 10px; }
+  .instr-card p:last-child { margin-bottom: 0; }
+  .instr-card strong { color: var(--olive-dark); font-weight: 600; }
+  .instr-note {
+    margin-top: 14px; padding: 10px 14px; background: var(--cream-dark);
+    border-left: 3px solid var(--olive-light); font-size: 0.83rem; color: #555548; font-style: italic;
+  }
+
+  /* HOW-TO STEPS */
+  .howto {
+    margin-top: 14px; background: var(--olive-mid); padding: 16px 18px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  }
+  @media (max-width: 520px) { .howto { grid-template-columns: 1fr; } }
+  .step { text-align: center; }
+  .step-num { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--tan); line-height: 1; }
+  .step-text { font-family: 'Special Elite', cursive; font-size: 0.74rem; color: var(--cream-dark); line-height: 1.45; margin-top: 4px; letter-spacing: 0.03em; }
+
+  /* ── NAME ── */
+  .name-section { margin-top: 28px; }
+  .field-label {
+    font-family: 'Special Elite', cursive; font-size: 0.72rem; letter-spacing: 0.18em;
+    color: var(--tan-light); text-transform: uppercase; margin-bottom: 7px; display: block;
+  }
+  .name-input {
+    width: 100%; background: rgba(245,240,232,0.08); border: none;
+    border-bottom: 2px solid rgba(196,169,107,0.5); padding: 10px 4px;
+    font-family: 'Special Elite', cursive; font-size: 1.15rem; color: var(--cream);
+    outline: none; transition: border-color 0.2s;
+  }
+  .name-input::placeholder { color: rgba(196,169,107,0.3); }
+  .name-input:focus { border-color: var(--tan-light); }
+
+  /* ── TRACK CARDS ── */
+  .tracks { margin-top: 44px; display: flex; flex-direction: column; gap: 36px; }
+
+  .track-card {
+    background: var(--paper); border: 1px solid var(--cream-dark);
+    box-shadow: 5px 5px 0 var(--olive-dark), 7px 7px 0 rgba(196,169,107,0.3);
+    transition: box-shadow 0.25s;
+  }
+  .track-card.complete { box-shadow: 5px 5px 0 var(--olive-dark), 7px 7px 0 var(--tan); }
+
+  .track-head {
+    background: var(--olive-mid); padding: 16px 22px;
+    display: grid; grid-template-columns: auto 1fr; gap: 0 16px;
+    align-items: center; border-bottom: 2px solid var(--tan);
+  }
+  .track-num { font-family: 'Bebas Neue', sans-serif; font-size: 3.2rem; color: rgba(196,169,107,0.4); line-height: 1; grid-row: span 2; }
+  .track-event { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--cream); letter-spacing: 0.04em; line-height: 1; }
+  .track-date { font-family: 'Special Elite', cursive; font-size: 0.72rem; color: var(--tan); letter-spacing: 0.1em; }
+  .track-body { padding: 22px; }
+
+  .mood-box { background: #f0ece4; border-left: 3px solid var(--tan); padding: 11px 15px; margin-bottom: 16px; }
+  .mood-text { font-size: 0.87rem; line-height: 1.55; color: #3a3a2e; font-style: italic; }
+
+  .facts-row { margin-bottom: 22px; }
+  .fact-chip {
+    display: inline-block; background: var(--olive); color: var(--tan-light);
+    font-family: 'Special Elite', cursive; font-size: 0.7rem;
+    padding: 3px 10px; margin: 2px 3px 2px 0; letter-spacing: 0.04em;
+  }
+
+  /* ── SONG SECTION ── */
+  .song-section { margin-bottom: 22px; }
+
+  /* Paste row */
+  .paste-row { display: flex; gap: 8px; align-items: stretch; }
+  .yt-input {
+    flex: 1; min-width: 0; border: 2px solid var(--cream-dark); background: white;
+    padding: 11px 14px; font-family: 'Source Serif 4', serif; font-size: 0.9rem;
+    color: var(--ink); outline: none; transition: border-color 0.2s;
+  }
+  .yt-input:focus { border-color: var(--olive); }
+  .yt-input.error { border-color: #b03a3a; }
+  .yt-input::placeholder { color: #b8b0a0; font-size: 0.86rem; }
+
+  .load-btn {
+    background: #cc0000; color: white; border: none; padding: 11px 20px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.1em;
+    cursor: pointer; transition: background 0.15s; flex-shrink: 0; white-space: nowrap;
+  }
+  .load-btn:hover { background: #aa0000; }
+  .load-btn:disabled { background: #aaa; cursor: not-allowed; }
+
+  .url-hint {
+    font-family: 'Special Elite', cursive; font-size: 0.7rem; color: var(--olive-light);
+    margin-top: 6px; letter-spacing: 0.04em;
+  }
+  .yt-error {
+    font-family: 'Special Elite', cursive; font-size: 0.76rem; color: #b03a3a;
+    margin-top: 5px; display: none;
+  }
+  .yt-error.show { display: block; }
+
+  /* Loading */
+  .loading-row {
+    display: none; align-items: center; gap: 10px; padding: 11px 14px;
+    background: var(--cream-dark); margin-top: 8px;
+  }
+  .loading-row.show { display: flex; }
+  .spinner {
+    width: 16px; height: 16px; border: 2px solid rgba(74,82,64,0.25);
+    border-top-color: var(--olive); border-radius: 50%;
+    animation: spin 0.7s linear infinite; flex-shrink: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text { font-family: 'Special Elite', cursive; font-size: 0.75rem; color: var(--olive-light); }
+
+  /* Preview card (confirm/reject) */
+  .preview-card {
+    display: none; margin-top: 8px; background: var(--olive-dark); overflow: hidden;
+  }
+  .preview-card.show { display: block; }
+  .preview-inner { display: flex; align-items: center; }
+  .preview-thumb { width: 96px; height: 72px; object-fit: cover; flex-shrink: 0; display: block; }
+  .preview-thumb-ph { width: 96px; height: 72px; background: var(--olive); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; display: none; }
+  .preview-meta { flex: 1; padding: 10px 14px; min-width: 0; }
+  .preview-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.05rem; color: var(--cream); letter-spacing: 0.03em; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .preview-channel { font-family: 'Special Elite', cursive; font-size: 0.72rem; color: var(--tan); margin-top: 3px; }
+  .preview-btns { display: flex; gap: 6px; padding: 0 12px; flex-shrink: 0; }
+  .btn-use {
+    background: var(--green); color: white; border: none; padding: 8px 14px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 0.9rem; letter-spacing: 0.08em;
+    cursor: pointer; transition: background 0.15s; white-space: nowrap;
+  }
+  .btn-use:hover { background: #2d5a2d; }
+  .btn-redo {
+    background: transparent; border: 1px solid rgba(196,169,107,0.3); color: var(--tan);
+    padding: 8px 11px; font-family: 'Special Elite', cursive; font-size: 0.68rem;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .btn-redo:hover { background: var(--red); border-color: var(--red); color: white; }
+
+  /* Locked song display */
+  .locked-card { display: none; background: var(--olive-dark); overflow: hidden; }
+  .locked-card.show { display: block; }
+  .locked-inner { display: flex; align-items: center; }
+  .locked-thumb { width: 96px; height: 72px; object-fit: cover; flex-shrink: 0; display: block; }
+  .locked-thumb-ph { width: 96px; height: 72px; background: var(--olive); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; display: none; }
+  .locked-meta { flex: 1; padding: 10px 14px; min-width: 0; }
+  .locked-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; color: var(--cream); letter-spacing: 0.03em; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .locked-channel { font-family: 'Special Elite', cursive; font-size: 0.72rem; color: var(--tan); margin-top: 2px; }
+  .locked-status { font-family: 'Special Elite', cursive; font-size: 0.62rem; letter-spacing: 0.08em; color: #6abf6a; margin-top: 4px; }
+  .locked-btns { display: flex; flex-direction: column; gap: 6px; padding: 0 12px; flex-shrink: 0; }
+  .btn-watch {
+    background: #cc0000; color: white; border: none; padding: 7px 13px;
+    font-family: 'Special Elite', cursive; font-size: 0.72rem; letter-spacing: 0.06em;
+    cursor: pointer; text-decoration: none; display: inline-block; text-align: center;
+    transition: background 0.15s; white-space: nowrap;
+  }
+  .btn-watch:hover { background: #aa0000; }
+  .btn-change {
+    background: transparent; border: 1px solid rgba(196,169,107,0.3); color: var(--tan);
+    padding: 6px 13px; font-family: 'Special Elite', cursive; font-size: 0.68rem;
+    letter-spacing: 0.06em; cursor: pointer; transition: all 0.15s; text-align: center;
+  }
+  .btn-change:hover { background: var(--red); border-color: var(--red); color: white; }
+
+  /* Open YouTube link */
+  .yt-browse-link {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+    background: transparent; border: 1px solid rgba(204,0,0,0.35); color: #cc0000;
+    padding: 6px 14px; font-family: 'Special Elite', cursive; font-size: 0.74rem;
+    letter-spacing: 0.06em; text-decoration: none; transition: all 0.15s;
+  }
+  .yt-browse-link:hover { background: #cc0000; color: white; border-color: #cc0000; }
+
+  /* ── JUSTIFICATION ── */
+  .just-section {}
+  .just-prompt { font-size: 0.81rem; color: #666658; font-style: italic; margin-bottom: 8px; line-height: 1.5; }
+  .just-textarea {
+    width: 100%; min-height: 110px; border: 2px solid var(--cream-dark); background: white;
+    padding: 13px 15px; font-family: 'Source Serif 4', serif; font-size: 0.93rem;
+    line-height: 1.65; color: var(--ink); resize: vertical; outline: none; transition: border-color 0.2s;
+  }
+  .just-textarea:focus { border-color: var(--olive); }
+  .just-textarea::placeholder { color: #c0b8a8; font-style: italic; font-size: 0.85rem; }
+  .word-count {
+    text-align: right; font-family: 'Special Elite', cursive;
+    font-size: 0.68rem; color: var(--olive-light); margin-top: 4px;
+  }
+
+  /* ── GENERATE ── */
+  .generate-wrap { margin-top: 44px; text-align: center; }
+  .generate-btn {
+    background: var(--tan); color: var(--olive-dark); border: none;
+    padding: 20px 56px; font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem;
+    letter-spacing: 0.14em; cursor: pointer; box-shadow: 5px 5px 0 var(--olive-dark);
+    transition: all 0.15s;
+  }
+  .generate-btn:hover { background: var(--tan-light); transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--olive-dark); }
+  .generate-btn:active { transform: translate(2px,2px); box-shadow: 3px 3px 0 var(--olive-dark); }
+  .val-msg { margin-top: 14px; font-family: 'Special Elite', cursive; font-size: 0.83rem; color: #b03a3a; min-height: 22px; }
+
+  /* ── OUTPUT ── */
+  #output-section { display: none; margin-top: 52px; }
+  #output-section.show { display: block; }
+
+  .output-card {
+    background: var(--olive-dark); border: 3px solid var(--tan);
+    padding: 36px 32px; position: relative; overflow: hidden;
+  }
+  .output-card::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(-45deg, transparent, transparent 14px,
+      rgba(196,169,107,0.025) 14px, rgba(196,169,107,0.025) 15px);
+  }
+  .out-header { text-align: center; margin-bottom: 30px; position: relative; }
+  .out-kicker { font-family: 'Special Elite', cursive; font-size: 0.68rem; letter-spacing: 0.25em; color: var(--tan); text-transform: uppercase; margin-bottom: 8px; }
+  .out-title { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; color: var(--cream); letter-spacing: 0.06em; line-height: 1; }
+  .out-name { font-family: 'Special Elite', cursive; color: rgba(196,169,107,0.8); font-size: 0.9rem; margin-top: 10px; }
+  .out-divider { border: none; border-top: 1px solid rgba(196,169,107,0.25); margin: 0 0 28px; }
+
+  .out-track { display: flex; gap: 18px; padding-bottom: 28px; margin-bottom: 28px; border-bottom: 1px solid rgba(196,169,107,0.12); }
+  .out-track:last-of-type { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+  .out-num { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: rgba(196,169,107,0.15); line-height: 1; min-width: 52px; text-align: right; flex-shrink: 0; padding-top: 4px; }
+  .out-body { flex: 1; min-width: 0; }
+  .out-event { font-family: 'Special Elite', cursive; font-size: 0.68rem; letter-spacing: 0.16em; color: var(--tan); text-transform: uppercase; margin-bottom: 8px; }
+
+  .out-song-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .out-thumb { width: 72px; height: 54px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(196,169,107,0.25); }
+  .out-thumb-ph { width: 72px; height: 54px; background: var(--olive); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+  .out-song-info { flex: 1; min-width: 0; }
+  .out-song-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.35rem; color: var(--cream); letter-spacing: 0.04em; line-height: 1.1; }
+  .out-song-channel { font-family: 'Special Elite', cursive; font-size: 0.75rem; color: var(--tan); margin-top: 2px; }
+  .out-watch-btn {
+    display: inline-block; background: #cc0000; color: white; text-decoration: none;
+    padding: 6px 12px; font-family: 'Special Elite', cursive; font-size: 0.72rem;
+    letter-spacing: 0.06em; flex-shrink: 0; transition: background 0.15s;
+    white-space: nowrap;
+  }
+  .out-watch-btn:hover { background: #aa0000; }
+  .out-empty-song { font-family: 'Special Elite', cursive; font-size: 0.85rem; color: rgba(196,169,107,0.4); font-style: italic; margin-bottom: 10px; }
+  .out-just { font-size: 0.88rem; line-height: 1.7; color: var(--cream-dark); border-left: 2px solid rgba(196,169,107,0.3); padding-left: 15px; font-style: italic; }
+  .out-just-empty { font-size: 0.85rem; color: rgba(245,240,232,0.25); font-style: italic; font-family: 'Special Elite', cursive; }
+
+  .print-btn {
+    display: block; width: 100%; margin-top: 22px; background: transparent;
+    border: 2px solid rgba(196,169,107,0.5); color: var(--tan); padding: 14px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.18em;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .print-btn:hover { background: var(--tan); color: var(--olive-dark); border-color: var(--tan); }
+
+  @media print {
+    body { background: white !important; padding: 0; }
+    header, .instructions, .name-section, .tracks, .generate-wrap { display: none !important; }
+    #output-section { display: block !important; margin: 0; }
+    .output-card { background: white !important; border-color: #333 !important; }
+    .output-card::before { display: none; }
+    .out-title, .out-song-title { color: #111 !important; }
+    .out-kicker, .out-name, .out-event, .out-song-channel { color: #555 !important; }
+    .out-just { color: #333 !important; border-left-color: #999 !important; }
+    .out-num { color: #ddd !important; }
+    .print-btn, .out-watch-btn { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-stamp">9th Grade American History · WWII</div>
+  <h1>Unit Playlist<em>The European Theater</em></h1>
+  <div class="header-rule"><span class="header-sub">Part 2 &nbsp;·&nbsp; Three Songs, Three Moments</span></div>
+</header>
+
+<div class="page instructions" style="margin-top:40px;">
+  <div class="section-flag">Mission Briefing</div>
+  <div class="instr-card">
+    <p>You are going to build a <strong>3-track playlist</strong> — a soundtrack for the key moments of the European Theater. Each track is assigned to a specific event from class. Your job is to find a song that captures the mood of that moment, then <strong>defend your choice in writing</strong>.</p>
+    <p>For each song, your written response must do three things: <strong>(1)</strong> Describe the song's mood or message. <strong>(2)</strong> Connect it to at least one specific fact from the slides. <strong>(3)</strong> Explain why this song fits this moment better than another song might.</p>
+    <div class="instr-note">Songs must be <strong>originally clean recordings</strong> — not edited versions of explicit tracks.</div>
+  </div>
+  <div class="howto">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-text">Go to YouTube and find a song that fits the mood</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-text">Copy the link from your browser and paste it below</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-text">Confirm the song and write your justification</div>
+    </div>
+  </div>
+</div>
+
+<div class="page name-section">
+  <label class="field-label" for="student-name">Your Name &amp; Period</label>
+  <input type="text" class="name-input" id="student-name" placeholder="First Last — Period #" autocomplete="off">
+</div>
+
+<div class="page tracks" id="tracks-container"></div>
+
+<div class="page generate-wrap">
+  <button class="generate-btn" onclick="generatePlaylist()">Generate My Playlist Card</button>
+  <div class="val-msg" id="val-msg"></div>
+</div>
+
+<div class="page">
+  <div id="output-section">
+    <div class="output-card" id="output-card"></div>
+    <button class="print-btn" onclick="window.print()">▣ &nbsp; Print / Save as PDF</button>
+  </div>
+</div>
+
+<script>
+const TRACKS = [
+  {
+    id: 'dday',
+    num: '01',
+    event: 'D-Day — Operation Overlord',
+    date: 'June 6, 1944',
+    mood: 'Enormous scale, fear, chaos, sacrifice — and breakthrough. 156,000 troops wading ashore under fire. The largest amphibious invasion in history, and everything depended on it.',
+    facts: ['156,000 troops landed', '~7,000 naval vessels', 'Led by Gen. Eisenhower', 'Omaha Beach: ~2,000 casualties', 'France liberated by September'],
+    placeholder: "Describe the song's mood → connect it to a slide fact → explain why it fits D-Day better than another song might..."
+  },
+  {
+    id: 'bulge',
+    num: '02',
+    event: 'Battle of the Bulge',
+    date: 'December 1944',
+    mood: "Surprise. Being pushed back hard. Brutal winter. Stubbornness against overwhelming odds — then an eventual comeback. Hitler's last desperate gamble.",
+    facts: ['American casualties: 81,000', 'British casualties: 19,000', 'German casualties: 100,000', "Hitler's last major offensive", 'Fought in the Ardennes Forest'],
+    placeholder: "Describe the song's mood → connect it to a slide fact → explain why it fits the Battle of the Bulge specifically..."
+  },
+  {
+    id: 'veday',
+    num: '03',
+    event: 'V-E Day — Victory in Europe',
+    date: 'May 8, 1945',
+    mood: 'The hard-won exhale after years of sacrifice. Hitler dead on April 30. Germany surrendered May 8. Joy and relief — carrying the weight of everything it cost.',
+    facts: ['Hitler dies April 30, 1945', 'Germany surrenders May 8, 1945', 'Soviets pushed from the East', 'British & Americans from the West', 'End of the war in Europe'],
+    placeholder: "Describe the song's mood → connect it to a slide fact → explain why it captures V-E Day better than another song might..."
+  }
+];
+
+const state = {
+  songs: { dday: null, bulge: null, veday: null },
+  justs: { dday: '', bulge: '', veday: '' }
+};
+
+function extractVideoId(url) {
+  const patterns = [
+    /[?&]v=([a-zA-Z0-9_-]{11})/,
+    /youtu\.be\/([a-zA-Z0-9_-]{11})/,
+    /\/embed\/([a-zA-Z0-9_-]{11})/,
+    /\/shorts\/([a-zA-Z0-9_-]{11})/,
+    /\/v\/([a-zA-Z0-9_-]{11})/
+  ];
+  for (const p of patterns) {
+    const m = url.trim().match(p);
+    if (m) return m[1];
+  }
+  return null;
+}
+
+function ytThumb(id) { return `https://img.youtube.com/vi/${id}/mqdefault.jpg`; }
+function ytLink(id)  { return `https://www.youtube.com/watch?v=${id}`; }
+
+async function fetchInfo(videoId) {
+  const r = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`);
+  if (!r.ok) throw new Error('oEmbed failed');
+  const d = await r.json();
+  return { videoId, title: d.title, channel: d.author_name, thumb: ytThumb(videoId) };
+}
+
+function renderTracks() {
+  const c = document.getElementById('tracks-container');
+  TRACKS.forEach(t => {
+    const d = document.createElement('div');
+    d.className = 'track-card';
+    d.id = 'card-' + t.id;
+    d.innerHTML = `
+      <div class="track-head">
+        <div class="track-num">${t.num}</div>
+        <div class="track-event">${t.event}</div>
+        <div class="track-date">${t.date}</div>
+      </div>
+      <div class="track-body">
+
+        <div class="mood-box">
+          <div class="box-label">The Mood</div>
+          <div class="mood-text">${t.mood}</div>
+        </div>
+
+        <div class="facts-row">
+          <span class="box-label">Key Facts to Reference</span>
+          ${t.facts.map(f => `<span class="fact-chip">${f}</span>`).join('')}
+        </div>
+
+        <div class="song-section">
+          <span class="box-label">Your Song Choice</span>
+
+          <!-- Locked display -->
+          <div class="locked-card" id="locked-${t.id}">
+            <div class="locked-inner">
+              <img class="locked-thumb" id="lthumb-${t.id}" src="" alt=""
+                onerror="this.style.display='none';document.getElementById('lthumb-ph-${t.id}').style.display='flex'">
+              <div class="locked-thumb-ph" id="lthumb-ph-${t.id}">🎵</div>
+              <div class="locked-meta">
+                <div class="locked-title"   id="ltitle-${t.id}"></div>
+                <div class="locked-channel" id="lchan-${t.id}"></div>
+                <div class="locked-status">✓ Song selected</div>
+              </div>
+              <div class="locked-btns">
+                <a class="btn-watch" id="lwatch-${t.id}" href="#" target="_blank">▶ Watch on YouTube</a>
+                <button class="btn-change" onclick="changeSong('${t.id}')">✕ Change</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Entry area -->
+          <div id="entry-${t.id}">
+            <div class="paste-row">
+              <input type="text" class="yt-input" id="ytin-${t.id}"
+                placeholder="Paste a YouTube link here..."
+                autocomplete="off" autocorrect="off" spellcheck="false">
+              <button class="load-btn" id="loadbtn-${t.id}" onclick="loadSong('${t.id}')">Load</button>
+            </div>
+            <div class="url-hint">Copy the URL from your browser while watching the video on YouTube.</div>
+            <div class="yt-error" id="yterr-${t.id}">That doesn't look like a valid YouTube link. Try copying the full URL from your browser's address bar.</div>
+
+            <a class="yt-browse-link" href="https://www.youtube.com" target="_blank">▶ &nbsp; Open YouTube</a>
+
+            <div class="loading-row" id="loading-${t.id}">
+              <div class="spinner"></div>
+              <div class="loading-text">Loading video info...</div>
+            </div>
+
+            <!-- Preview / confirm -->
+            <div class="preview-card" id="preview-${t.id}">
+              <div class="preview-inner">
+                <img class="preview-thumb" id="pthumb-${t.id}" src="" alt=""
+                  onerror="this.style.display='none';document.getElementById('pthumb-ph-${t.id}').style.display='flex'">
+                <div class="preview-thumb-ph" id="pthumb-ph-${t.id}">🎵</div>
+                <div class="preview-meta">
+                  <div class="preview-title"   id="ptitle-${t.id}"></div>
+                  <div class="preview-channel" id="pchan-${t.id}"></div>
+                </div>
+                <div class="preview-btns">
+                  <button class="btn-use"  onclick="acceptSong('${t.id}')">✓ Use This Song</button>
+                  <button class="btn-redo" onclick="rejectSong('${t.id}')">✕</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="just-section">
+          <span class="box-label">Written Justification</span>
+          <div class="just-prompt">Mood of the song → specific fact from the slides → why this song fits this moment better than another might.</div>
+          <textarea class="just-textarea" id="just-${t.id}"
+            placeholder="${t.placeholder}"
+            oninput="updateJust('${t.id}', this.value)"></textarea>
+          <div class="word-count" id="wc-${t.id}">0 words</div>
+        </div>
+
+      </div>`;
+    c.appendChild(d);
+
+    // Enter key triggers load
+    document.getElementById('ytin-' + t.id).addEventListener('keydown', e => {
+      if (e.key === 'Enter') loadSong(t.id);
+    });
+    // Clear error on new input
+    document.getElementById('ytin-' + t.id).addEventListener('input', () => {
+      document.getElementById('yterr-' + t.id).classList.remove('show');
+      document.getElementById('ytin-' + t.id).classList.remove('error');
+    });
+  });
+}
+
+async function loadSong(trackId) {
+  const input   = document.getElementById('ytin-'    + trackId);
+  const errEl   = document.getElementById('yterr-'   + trackId);
+  const loadEl  = document.getElementById('loading-' + trackId);
+  const prevEl  = document.getElementById('preview-' + trackId);
+  const loadBtn = document.getElementById('loadbtn-' + trackId);
+
+  errEl.classList.remove('show');
+  prevEl.classList.remove('show');
+  input.classList.remove('error');
+
+  const videoId = extractVideoId(input.value);
+  if (!videoId) {
+    input.classList.add('error');
+    errEl.classList.add('show');
+    return;
+  }
+
+  loadEl.classList.add('show');
+  loadBtn.disabled = true;
+
+  let info;
+  try {
+    info = await fetchInfo(videoId);
+  } catch {
+    // oEmbed blocked or failed — use thumbnail + video ID as fallback
+    info = { videoId, title: 'YouTube Video', channel: 'Tap "Use This Song" to confirm', thumb: ytThumb(videoId) };
+  }
+
+  loadEl.classList.remove('show');
+  loadBtn.disabled = false;
+
+  // Show preview
+  const img = document.getElementById('pthumb-' + trackId);
+  const ph  = document.getElementById('pthumb-ph-' + trackId);
+  img.src = info.thumb;
+  img.style.display = '';
+  ph.style.display = 'none';
+  document.getElementById('ptitle-' + trackId).textContent = info.title;
+  document.getElementById('pchan-'  + trackId).textContent = info.channel;
+
+  prevEl.dataset.info = JSON.stringify(info);
+  prevEl.classList.add('show');
+}
+
+function acceptSong(trackId) {
+  const prevEl = document.getElementById('preview-' + trackId);
+  const info   = JSON.parse(prevEl.dataset.info);
+  state.songs[trackId] = info;
+
+  const img = document.getElementById('lthumb-' + trackId);
+  const ph  = document.getElementById('lthumb-ph-' + trackId);
+  img.src = info.thumb;
+  img.style.display = '';
+  ph.style.display = 'none';
+  document.getElementById('ltitle-'  + trackId).textContent = info.title;
+  document.getElementById('lchan-'   + trackId).textContent = info.channel;
+  document.getElementById('lwatch-'  + trackId).href = ytLink(info.videoId);
+
+  document.getElementById('locked-' + trackId).classList.add('show');
+  document.getElementById('entry-'  + trackId).style.display = 'none';
+  document.getElementById('card-'   + trackId).classList.add('complete');
+}
+
+function rejectSong(trackId) {
+  document.getElementById('preview-' + trackId).classList.remove('show');
+  document.getElementById('ytin-'    + trackId).value = '';
+}
+
+function changeSong(trackId) {
+  state.songs[trackId] = null;
+  document.getElementById('locked-'  + trackId).classList.remove('show');
+  document.getElementById('entry-'   + trackId).style.display = '';
+  document.getElementById('preview-' + trackId).classList.remove('show');
+  document.getElementById('ytin-'    + trackId).value = '';
+  document.getElementById('card-'    + trackId).classList.remove('complete');
+}
+
+function updateJust(trackId, val) {
+  state.justs[trackId] = val;
+  const words = val.trim() === '' ? 0 : val.trim().split(/\s+/).length;
+  document.getElementById('wc-' + trackId).textContent = words + ' word' + (words !== 1 ? 's' : '');
+}
+
+function generatePlaylist() {
+  const name  = document.getElementById('student-name').value.trim();
+  const msgEl = document.getElementById('val-msg');
+  if (!name) { msgEl.textContent = 'Please enter your name before generating your playlist card.'; return; }
+  msgEl.textContent = '';
+
+  let html = `
+    <div class="out-header">
+      <div class="out-kicker">European Theater · Part 2 · WWII</div>
+      <div class="out-title">My Unit Playlist</div>
+      <div class="out-name">${esc(name)}</div>
+    </div>
+    <hr class="out-divider">`;
+
+  TRACKS.forEach(t => {
+    const s    = state.songs[t.id];
+    const just = state.justs[t.id].trim();
+    html += `<div class="out-track">
+      <div class="out-num">${t.num}</div>
+      <div class="out-body">
+        <div class="out-event">${t.event} &nbsp;·&nbsp; ${t.date}</div>`;
+
+    if (s) {
+      html += `<div class="out-song-row">
+          <img class="out-thumb" src="${esc(s.thumb)}" alt=""
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="out-thumb-ph">🎵</div>
+          <div class="out-song-info">
+            <div class="out-song-title">${esc(s.title)}</div>
+            <div class="out-song-channel">${esc(s.channel)}</div>
+          </div>
+          <a class="out-watch-btn" href="${esc(ytLink(s.videoId))}" target="_blank">▶ Watch</a>
+        </div>`;
+    } else {
+      html += `<div class="out-empty-song">— No song selected —</div>`;
+    }
+
+    html += just
+      ? `<div class="out-just">${esc(just)}</div>`
+      : `<div class="out-just-empty">No justification written.</div>`;
+
+    html += `</div></div>`;
+  });
+
+  document.getElementById('output-card').innerHTML = html;
+  const sec = document.getElementById('output-section');
+  sec.classList.add('show');
+  sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+renderTracks();
+</script>
+</body>
+</html>
